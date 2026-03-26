@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            text-align: center;
+            background-color: yellow;
+        }
+        #balloon{
+            font-size: 50px;
+            padding: 20px;
+           
+        }
+        button{
+            background-color: blue;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        #resetbtn{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <button id="increaseSize" onclick="increase()"> make balloon bigger </button>
+    <div id="balloon">🎈</div>
+    <button id="resetbtn" onclick="reset()">reset</button>
+    <script>
+        let balloon = document.getElementById("balloon")
+        let increaseSize = document.getElementById("increaseSize")
+        let resetbtn = document.getElementById("resetbtn")
+        let size = 50; 
+        let maxsize = 250;
+
+        function increase(){
+            if(size<maxsize){
+                size+=10
+                balloon.style.fontSize=size+"px"
+            }
+            else{
+                balloon.innerText="💥"
+                resetbtn.style.display="inline-block"
+                increaseSize.disabled=true
+            }
+        }
+
+        function reset(){
+            size=50
+            increaseSize.disabled= false;
+             balloon.innerText="🎈";
+           balloon.style.fontSize= size +"px";
+            resetbtn.style.display="none";
+            
+             
+        }
+    </script>
+</body>
+</html>
